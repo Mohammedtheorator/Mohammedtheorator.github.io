@@ -1,0 +1,34 @@
+---
+const steps = [
+  ["Discovery signal", "A pain that keeps coming up on calls, in tickets, or in my own use."],
+  ["Data", "Size it: spend, frequency, time lost. Anecdotes become a number."],
+  ["Business case", "Write it down so the decision is easy for whoever owns it."],
+  ["Shipped", "Build it, or get it built, then measure whether the pain went away."],
+];
+---
+<section class="how band" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head"><h2 id="how-h">How I work</h2><p>The same loop ran through the risk platform, the Events UI, and bookdt.</p></div>
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li data-reveal style={`--i:${i}`}><span class="n mono">{["A", "B", "C", "D"][i]}</span><h3>{t}</h3><p>{d}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .how{background-color:var(--ink);color:var(--bone);position:relative;overflow:hidden;
+    /* Contour lines: low-contrast topographic texture */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23F7F4EE' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-20 320C80 260 140 300 230 250S380 120 470 150 600 90 640 60'/%3E%3Cpath d='M-20 345C80 285 150 325 240 275S390 145 480 175 610 115 640 85'/%3E%3Cpath d='M-20 370C90 310 160 350 250 300S400 170 490 200 620 140 640 110'/%3E%3Cpath d='M-20 295C70 235 130 275 220 225S370 95 460 125 590 65 640 35'/%3E%3Cpath d='M-20 270C60 210 120 250 210 200S360 70 450 100 580 40 640 10'/%3E%3Cellipse cx='150' cy='110' rx='70' ry='34'/%3E%3Cellipse cx='150' cy='110' rx='44' ry='20'/%3E%3Cellipse cx='150' cy='110' rx='18' ry='8'/%3E%3C/g%3E%3C/svg%3E");background-size:600px 400px}
+  .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;border-top:2px solid var(--bone);padding-top:14px;margin-bottom:clamp(28px,4vw,48px)}
+  .head h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05}
+  .head p{color:#cfc9bf;margin:0}
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .steps li{padding:18px 22px 6px 0;border-top:1.5px solid rgba(247,244,238,.35);position:relative}
+  .steps li:not(:last-child)::after{content:"→";position:absolute;right:10px;top:16px;color:var(--verm);font-size:18px}
+  .n{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--bone);border-radius:50%;margin-bottom:12px}
+  .steps h3{font-size:28px;line-height:1.1;margin-bottom:8px}
+  .steps p{color:#cfc9bf;font-size:15.5px}
+  @media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:1fr}.steps li:nth-child(2)::after{display:none}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}.steps li::after{display:none}}
+</style>

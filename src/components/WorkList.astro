@@ -1,0 +1,41 @@
+---
+import Art from "./Art.astro";
+import { bySlug, projects } from "../data/projects.js";
+interface Props { order: string[] }
+const { order } = Astro.props;
+const list = order.map((s) => bySlug[s]).filter(Boolean);
+---
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="work-h">Selected work</h2><span class="label">{list.length} case studies</span></div>
+    <ol class="work">
+      {list.map((p, i) => (
+        <li data-reveal>
+          <a class="card" href={`/work/${p.slug}/`} data-attr={`case-${p.slug}`}>
+            <div class="art"><Art slug={p.slug} uid={`w${i}`} label={`Drawing for ${p.title}`} /></div>
+            <div class="txt">
+              <p class="label">Sheet {String(projects.indexOf(p) + 1).padStart(2, "0")} · {p.tag}</p>
+              <h3><span>{p.title}</span></h3>
+              <p class="sum">{p.summary}</p>
+              <span class="more">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .work{list-style:none;margin:0;padding:0;display:grid;gap:clamp(36px,5vw,64px)}
+  .card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);align-items:center;text-decoration:none}
+  .art{aspect-ratio:2/1;overflow:hidden;border:1.5px solid var(--ink);background:var(--bone)}
+  .art :global(svg){width:100%;height:100%;transition:transform var(--med) var(--ease)}
+  .card:hover .art :global(svg){transform:scale(1.025)}
+  .txt .label{margin:0 0 10px}
+  h3{font-size:clamp(30px,3.4vw,42px);line-height:1.05;margin-bottom:12px}
+  h3 span{background:linear-gradient(var(--verm),var(--verm)) no-repeat 0 100%/0 2px;transition:background-size var(--med) var(--ease);padding-bottom:2px}
+  .card:hover h3 span{background-size:100% 2px}
+  .sum{color:var(--ink-2)}
+  .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500}
+  @media (max-width:760px){.card{grid-template-columns:1fr}}
+</style>

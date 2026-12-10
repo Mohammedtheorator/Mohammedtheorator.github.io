@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import Art from "../../components/Art.astro";
+import { projects } from "../../data/projects.js";
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+const { p, i } = Astro.props;
+const total = projects.length;
+const prev = projects[(i - 1 + total) % total];
+const next = projects[(i + 1) % total];
+const secs = [
+  ["context", "Context"], ["problem", "Problem"], ["built", "What I built"],
+  ["decisions", "Decisions and tradeoffs"], ["outcome", "Outcome"], ["next", "What's next"],
+];
+const sheet = (n: number) => String(n + 1).padStart(2, "0");
+---
+<Base title={`${p.title} · Mohammed Raheem`} description={p.summary} page="case_study">
+  <article>
+    <header class="top">
+      <div class="wrap">
+        <a class="back" href="/#work" data-back data-attr="case-back"><span aria-hidden="true">←</span> <span data-back-label>All work</span></a>
+        <p class="label" data-reveal>Sheet {sheet(i)} of {sheet(total - 1)} · {p.tag}</p>
+        <h1 data-reveal style="--i:1">{p.title}</h1>
+        <p class="sum" data-reveal style="--i:2">{p.summary}</p>
+        {p.liveUrl && <p data-reveal style="--i:3"><a class="btn" href={p.liveUrl} data-attr={`live-${p.slug}`}>Visit {p.liveLabel} <span class="arrow" aria-hidden="true">↗</span></a></p>}
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="sheet" data-reveal style="--i:2">
+        <div class="art"><Art slug={p.slug} uid="h" label={`Drawing for ${p.title}`} /></div>
+        <dl class="titleblock">
+          {p.facts.map(([k, v]) => (<div><dt class="label">{k}</dt><dd>{v}</dd></div>))}
+          <div><dt class="label">Drawn by</dt><dd>M. Raheem</dd></div>
+        </dl>
+      </div>
+
+      <div class="body">
+        <nav class="toc" aria-label="Sections">
+          <ol>{secs.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+        </nav>
+        <div class="secs">
+          {secs.map(([id, t]) => {
+            const v = p.sections[id];
+            return (
+              <section id={id} data-reveal class={id === "outcome" ? "outcome" : ""}>
+                <h2>{t}</h2>
+                {Array.isArray(v) ? <ul>{v.map((d) => <li>{d}</li>)}</ul> : <p>{v}</p>}
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="More case studies">
+        <a href={`/work/${prev.slug}/`} data-attr="case-prev"><span class="label">← Previous sheet</span><span class="t">{prev.title}</span></a>
+        <a href={`/work/${next.slug}/`} class="r" data-attr="case-next"><span class="label">Next sheet →</span><span class="t">{next.title}</span></a>
+      </nav>
+    </div>
+  </article>
+  <script is:inline>
+    {
+      // If the visitor came through a role-track version, send "back" there.
+      let t = ""; try { t = sessionStorage.getItem("track") || ""; } catch (e) {}
+      const names = { product: "Product version", sales: "Sales version", "customer-success": "Customer success version", operations: "Operations version" };
+      if (names[t]) {
+        const a = document.querySelector("[data-back]"); a.href = "/for/" + t + "/#work";
+        document.querySelector("[data-back-label]").textContent = names[t];
+      }
+      // Highlight the section in view in the side list.
+      const links = [...document.querySelectorAll(".toc a")];
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) links.forEach((l) => l.toggleAttribute("aria-current", l.hash === "#" + e.target.id));
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      document.querySelectorAll(".secs section").forEach((s) => io.observe(s));
+    }
+  </script>
+</Base>
+<style>
+  .top{padding-block:clamp(24px,4vw,40px) clamp(28px,4vw,48px)}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--ink-2);margin-bottom:clamp(20px,3vw,36px)}
+  .back:hover{color:var(--verm-ink)}
+  h1{font-size:clamp(48px,8vw,104px);line-height:.95;margin:10px 0 18px}
+  .sum{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--ink-2);max-width:52ch}
+  .sheet{border:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--bone)}
+  .art{aspect-ratio:2/1;align-self:stretch}
+  .art :global(svg){width:100%;height:100%}
+  .titleblock{margin:0;display:grid;grid-auto-rows:1fr;border-left:1.5px solid var(--ink)}
+  .titleblock div{padding:12px 16px;border-bottom:1px solid var(--ink)}
+  .titleblock div:last-child{border-bottom:0}
+  .titleblock dt{margin-bottom:2px}.titleblock dd{margin:0;font-size:15px;line-height:1.35}
+  .body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-block:clamp(48px,7vw,96px)}
+  .toc ol{list-style:none;margin:0;padding:0;position:sticky;top:92px;border-left:1.5px solid var(--rule)}
+  .toc a{display:flex;align-items:center;min-height:40px;padding-left:14px;margin-left:-1.5px;border-left:1.5px solid transparent;text-decoration:none;color:var(--mute);font-size:14.5px;transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+  .toc a:hover{color:var(--ink)}
+  .toc a[aria-current]{color:var(--ink);border-left-color:var(--verm)}
+  .secs{display:grid;gap:clamp(40px,5vw,64px);max-width:720px}
+  .secs h2{font-size:clamp(28px,3vw,36px);line-height:1.1;margin-bottom:12px}
+  .secs p,.secs li{font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+  .secs ul{margin:0;padding-left:1.1em}.secs li{margin-bottom:10px}.secs li::marker{color:var(--verm)}
+  .outcome p{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--ink)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-bottom:clamp(40px,6vw,72px)}
+  .pager a{display:grid;gap:6px;padding:20px 0;text-decoration:none}
+  .pager .r{text-align:right;border-left:1px solid var(--rule);padding-left:16px}
+  .pager .t{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+  .pager a:hover .t{color:var(--verm-ink)}
+  @media (max-width:900px){.sheet{grid-template-columns:1fr}.art{border-bottom:1.5px solid var(--ink)}.titleblock{border-left:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.titleblock div:nth-child(odd){border-right:1px solid var(--ink)}.titleblock div:nth-last-child(-n+2){border-bottom:0}.body{grid-template-columns:1fr}.toc{display:none}}
+  @media (max-width:520px){.titleblock{grid-template-columns:1fr}.titleblock div:nth-child(odd){border-right:0}.titleblock div{border-bottom:1px solid var(--ink)!important}.titleblock div:last-child{border-bottom:0!important}.pager{grid-template-columns:1fr}.pager .r{text-align:left;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+</style>

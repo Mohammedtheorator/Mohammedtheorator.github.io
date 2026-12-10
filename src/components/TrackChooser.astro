@@ -1,0 +1,19 @@
+---
+import { tracks } from "../data/tracks.js";
+interface Props { current?: string; heading?: string }
+const { current = "", heading = "Hiring for a specific role? See the version built for it." } = Astro.props;
+---
+<div class="chooser">
+  <p class="label">{heading}</p>
+  <ul>
+    {tracks.map((t) => (
+      <li><a class="chip" href={`/for/${t.slug}/`} aria-current={current === t.slug ? "page" : undefined} data-attr={`track-${t.slug}`}>{t.short}</a></li>
+    ))}
+    {current && <li><a class="chip ghost" href="/" data-attr="track-all">All work</a></li>}
+  </ul>
+</div>
+<style>
+  .chooser ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chooser .label{margin:0}
+  .ghost{border-color:var(--rule);color:var(--ink-2)}
+</style>

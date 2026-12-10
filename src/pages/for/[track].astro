@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import WorkList from "../../components/WorkList.astro";
+import HowIWork from "../../components/HowIWork.astro";
+import About from "../../components/About.astro";
+import { tracks } from "../../data/tracks.js";
+export function getStaticPaths() {
+  return tracks.map((t) => ({ params: { track: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+---
+<Base title={`Mohammed Raheem · ${t.label}`} description={`${t.headline} ${t.intro}`} track={t.slug} page="track">
+  <Hero track={t} />
+  <WorkList order={t.order} />
+  <HowIWork />
+  <About />
+</Base>

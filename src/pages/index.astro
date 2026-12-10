@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import WorkList from "../components/WorkList.astro";
+import HowIWork from "../components/HowIWork.astro";
+import About from "../components/About.astro";
+import { tracks } from "../data/tracks.js";
+const order = tracks[0].order;
+---
+<Base title="Mohammed Raheem · Product, sales, and systems" description="Mechanical engineer, six years a product manager in investment strategy and risk, four years in enterprise sales. Case studies: bookdt, a portfolio risk platform, an Events workflow, and more." page="home">
+  <Hero />
+  <WorkList order={order} />
+  <HowIWork />
+  <About />
+</Base>

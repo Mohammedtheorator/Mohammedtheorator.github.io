@@ -1,0 +1,124 @@
+---
+// Project drawings, carried over from the original portfolio.
+interface Props { slug: string; uid?: string; label?: string }
+const { slug, uid = "a", label = "" } = Astro.props;
+const B = "#F7F4EE", I = "#121212", V = "#FF3B00";
+const id = (n: string) => `${slug}-${uid}-${n}`;
+const range = (n: number) => [...Array(n).keys()];
+const heroes = [
+  { x: 200, c: I, s: "10-K", z: 14 }, { x: 400, c: I, s: "Δ", z: 26 }, { x: 600, c: V, s: "α", z: 26 },
+  { x: 800, c: I, s: "Θ", z: 26 }, { x: 1000, c: I, s: "DD", z: 20 },
+];
+---
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="600" fill={B} />
+  {slug === "bookdt" && (
+    <g>
+      <g stroke={I} stroke-opacity="0.08">
+        {range(7).map((i) => <line x1={300 + i * 100} y1="90" x2={300 + i * 100} y2="510" />)}
+        {range(5).map((i) => <line x1="300" y1={90 + i * 105} x2="900" y2={90 + i * 105} />)}
+      </g>
+      <g transform="translate(462 150) scale(1.45)">
+        <defs>
+          <clipPath id={id("t")}><circle cx="100" cy="68" r="56" /></clipPath>
+          <clipPath id={id("l")}><circle cx="70" cy="120" r="56" /></clipPath>
+        </defs>
+        <circle cx="100" cy="68" r="56" fill="#FF6B5B" />
+        <circle cx="70" cy="120" r="56" fill="#6B3FA0" />
+        <circle cx="130" cy="120" r="56" fill="#FFD23F" />
+        <circle cx="70" cy="120" r="56" fill="#C44B7D" clip-path={`url(#${id("t")})`} />
+        <circle cx="130" cy="120" r="56" fill="#FF9D3A" clip-path={`url(#${id("t")})`} />
+        <circle cx="130" cy="120" r="56" fill="#7BA05B" clip-path={`url(#${id("l")})`} />
+        <g clip-path={`url(#${id("t")})`}><circle cx="130" cy="120" r="56" fill="#B96A4A" clip-path={`url(#${id("l")})`} /></g>
+        <text x="100" y="104" text-anchor="middle" dominant-baseline="middle" font-size="34" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">10</text>
+      </g>
+    </g>
+  )}
+  {slug === "portfolio-risk-platform" && (
+    <g>
+      <rect x="0" y="360" width="1200" height="240" fill={I} opacity="0.05" />
+      <g stroke={I} stroke-opacity="0.12" stroke-width="1.5">
+        {[396, 448, 500, 552].map((y) => <g><line x1="40" y1={y} x2="290" y2={y} /><line x1="350" y1={y} x2="690" y2={y} /><line x1="750" y1={y} x2="1150" y2={y} /></g>)}
+        {[422, 474, 526, 578].map((y) => <g><line x1="0" y1={y} x2="170" y2={y} /><line x1="230" y1={y} x2="540" y2={y} /><line x1="600" y1={y} x2="950" y2={y} /><line x1="1010" y1={y} x2="1200" y2={y} /></g>)}
+      </g>
+      <line x1="0" y1="360" x2="1200" y2="360" stroke={I} stroke-opacity="0.35" stroke-width="1.5" />
+      <polygon class="beam" points="250,100 1200,270 1200,450" fill={V} opacity="0.1" />
+      <g stroke={V} stroke-opacity="0.22"><line x1="250" y1="100" x2="1200" y2="300" /><line x1="250" y1="100" x2="1200" y2="352" /><line x1="250" y1="100" x2="1200" y2="404" /></g>
+      <line x1="990" y1="362" x2="990" y2="290" stroke={I} stroke-width="3" />
+      <polygon points="990,290 1044,306 990,322" fill={V} />
+      <ellipse cx="990" cy="364" rx="16" ry="6" fill={I} />
+      <path d="M 0,600 L 0,520 C 80,500 180,482 300,474 C 360,470 400,500 420,600 Z" fill={I} />
+      <polygon points="168,478 292,478 252,132 208,132" fill={I} />
+      <polygon points="182.6,352 277.4,352 273.7,320 186.3,320" fill={V} />
+      <rect x="196" y="118" width="68" height="14" fill={I} />
+      <rect x="210" y="80" width="40" height="38" fill={B} stroke={I} stroke-width="3" />
+      <circle cx="230" cy="99" r="8" fill={V} />
+      <polygon points="202,80 258,80 230,52" fill={I} />
+      <line x1="230" y1="52" x2="230" y2="34" stroke={I} stroke-width="3" />
+    </g>
+  )}
+  {slug === "events-workflow-discovery" && (
+    <g>
+      <rect x="0" y="440" width="1200" height="160" fill={I} opacity="0.045" />
+      <line x1="0" y1="440" x2="1200" y2="440" stroke={I} stroke-opacity="0.3" stroke-width="1.5" />
+      <rect x="0" y="505" width="1200" height="95" fill={I} opacity="0.07" />
+      <line x1="0" y1="505" x2="1200" y2="505" stroke={I} stroke-opacity="0.22" stroke-width="1.5" />
+      <path d="M 0,150 C 300,150 600,300 880,438" fill="none" stroke={I} stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="9 9" />
+      <path d="M 0,310 C 300,320 620,380 880,438" fill="none" stroke={I} stroke-opacity="0.2" stroke-width="1.5" />
+      <path d="M 0,470 C 300,470 640,455 880,438" fill="none" stroke={I} stroke-opacity="0.2" stroke-width="1.5" />
+      <path d="M 0,560 C 300,555 660,490 880,440" fill="none" stroke={I} stroke-opacity="0.2" stroke-width="1.5" />
+      <ellipse cx="890" cy="444" rx="215" ry="9" fill={I} opacity="0.1" />
+      <polygon points="690,352 790,262 890,352" fill={I} />
+      <polygon points="890,352 990,262 1090,352" fill={I} />
+      <g fill={V}>
+        <polygon points="790,262 702,352 730,352" /><polygon points="790,262 760,352 788,352" /><polygon points="790,262 818,352 846,352" />
+        <polygon points="990,262 902,352 930,352" /><polygon points="990,262 960,352 988,352" /><polygon points="990,262 1018,352 1046,352" />
+      </g>
+      <rect x="706" y="352" width="368" height="88" fill={I} opacity="0.92" />
+      <path d="M 862,440 L 862,398 A 38 38 0 0 1 938,398 L 938,440 Z" fill={B} />
+      <g stroke={I} stroke-width="5"><line x1="690" y1="352" x2="690" y2="440" /><line x1="1090" y1="352" x2="1090" y2="440" /></g>
+      <line x1="790" y1="262" x2="790" y2="228" stroke={I} stroke-width="2.5" /><polygon points="790,228 832,240 790,252" fill={V} />
+      <line x1="990" y1="262" x2="990" y2="228" stroke={I} stroke-width="2.5" /><polygon points="990,228 1032,240 990,252" fill={V} />
+      <g transform="translate(225,176) rotate(14) scale(0.5)" fill={I}><path d="M 58,0 L 14,-8 L -14,-34 L -28,-34 L -10,-8 L -40,-8 L -52,-22 L -60,-22 L -54,0 L -60,22 L -52,22 L -40,8 L -10,8 L -28,34 L -14,34 L 14,8 Z" /></g>
+      <g transform="translate(228,320) rotate(4) scale(0.75)" fill={I}>
+        <path d="M -62,12 L -62,-16 Q -62,-24 -54,-24 L 30,-24 Q 44,-24 52,-14 L 62,-2 L 62,12 Z" /><rect x="-64" y="12" width="128" height="5" />
+        <rect x="-52" y="-16" width="58" height="12" fill={B} /><path d="M 22,-16 L 34,-16 Q 42,-16 47,-9 L 51,-4 L 22,-4 Z" fill={B} />
+        <circle cx="-40" cy="21" r="7" /><circle cx="-16" cy="21" r="7" /><circle cx="24" cy="21" r="7" /><circle cx="46" cy="21" r="7" />
+      </g>
+      <g transform="translate(277,458) scale(0.85)" fill={I}>
+        <path d="M -52,12 L -48,-2 Q -44,-8 -30,-12 L -12,-22 Q -4,-26 8,-26 L 22,-26 Q 34,-26 41,-18 L 52,-4 L 54,12 Z" />
+        <path d="M -26,-10 L -12,-20 Q -5,-23 6,-23 L 6,-10 Z" fill={B} /><path d="M 12,-23 L 20,-23 Q 30,-23 36,-16 L 40,-10 L 12,-10 Z" fill={B} />
+        <circle cx="-26" cy="12" r="11" /><circle cx="28" cy="12" r="11" /><circle cx="-26" cy="12" r="4" fill={B} /><circle cx="28" cy="12" r="4" fill={B} />
+      </g>
+      <g transform="translate(262,528) scale(0.8)" fill={I}>
+        <path d="M -66,8 L 62,8 L 46,30 L -50,30 Z" /><rect x="-34" y="-14" width="60" height="22" /><rect x="-18" y="-32" width="32" height="18" /><rect x="30" y="-18" width="14" height="26" />
+        <g fill={B}><rect x="-28" y="-8" width="10" height="9" /><rect x="-12" y="-8" width="10" height="9" /><rect x="4" y="-8" width="10" height="9" /><rect x="-12" y="-26" width="20" height="8" /></g>
+      </g>
+    </g>
+  )}
+  {slug === "automated-investing-research" && (
+    <g>
+      <line x1="110" y1="520" x2="1090" y2="520" stroke={I} stroke-opacity="0.14" stroke-width="2" />
+      {heroes.map((h) => (
+        <g transform={`translate(${h.x},520)`}>
+          <path d="M -42,-198 C -85,-150 -88,-45 -76,-6 L 76,-6 C 88,-45 85,-150 42,-198 Z" fill={h.c} opacity={h.c === V ? 0.3 : 0.26} />
+          <path d="M -26,0 L -8,0 L -12,-88 L -32,-88 Z" fill={h.c} /><path d="M 26,0 L 8,0 L 12,-88 L 32,-88 Z" fill={h.c} />
+          <path d="M -42,-192 L 42,-192 L 26,-86 L -26,-86 Z" fill={h.c} /><circle cx="0" cy="-216" r="21" fill={h.c} />
+          <path d="M -40,-186 L -72,-140 L -28,-104" stroke={h.c} stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 40,-186 L 72,-140 L 28,-104" stroke={h.c} stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="0" cy="-150" r="23" fill={B} />
+          <text x="0" y="-150" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace,monospace" font-size={h.z} font-weight="700" fill={h.c}>{h.s}</text>
+        </g>
+      ))}
+    </g>
+  )}
+  {slug === "safarsalah" && (
+    <g>
+      <g stroke={I} stroke-opacity="0.16" stroke-width="1.5" fill="none" stroke-dasharray="7 9">
+        <path d="M90 470 C 300 470, 300 210, 470 190" /><path d="M820 200 C 1000 200, 990 440, 1120 440" />
+      </g>
+      <circle cx="560" cy="300" r="150" fill={I} /><circle cx="620" cy="275" r="130" fill={B} />
+      <polygon fill={V} points="730,177 740.78,210.16 775.65,210.17 747.44,230.67 758.21,263.83 730,243.34 701.79,263.83 712.56,230.67 684.35,210.17 719.22,210.16" />
+    </g>
+  )}
+</svg>

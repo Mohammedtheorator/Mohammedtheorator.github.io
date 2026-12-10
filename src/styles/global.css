@@ -1,0 +1,69 @@
+/* VOICE: a confident engineer's portfolio, calm and exact.
+   IDEA: an engineering drawing set. Each project is a sheet with a title block; the career is a dimensioned drawing.
+   TEXTURE (one per surface): blueprint grid on the hero, paper grain on the page, contour lines on the dark band.
+   MOTION: one element at a time, ease in-out, 150 to 320 ms, nothing on nav, all off under reduced motion.
+   TYPE: Instrument Serif headlines, Geist body, JetBrains Mono for drawing details. */
+:root{
+  --bone:#F7F4EE; --bone-2:#EFEAE1; --ink:#121212; --ink-2:#3d3a36; --mute:#6d6862; --rule:#d9d3c8; --verm:#FF3B00; --verm-ink:#D93200;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.45,0,.2,1); --fast:180ms; --med:320ms;
+  --pad:max(5vw,20px); --max:1240px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;
+  background-color:var(--bone);
+  /* Paper grain: SVG noise at low opacity */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:66ch}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.label{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--verm);outline-offset:3px;border-radius:2px}
+::selection{background:rgba(255,59,0,.18)}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;z-index:99;background:var(--ink);color:var(--bone);padding:8px 12px}
+
+/* Nav: static, no motion (frequency of use) */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.nav .name{font-family:var(--serif);font-size:24px;text-decoration:none;line-height:1}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:15px;color:var(--ink-2)}
+.nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--verm);text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* Buttons and chips: squash on press, quick ease */
+.btn,.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;
+  transition:transform var(--fast) var(--ease),background-color var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.btn{background:var(--ink);color:var(--bone)}
+.btn:hover{background:var(--verm-ink)}
+.chip{border:1.5px solid var(--ink);background:transparent}
+.chip:hover{background:var(--ink);color:var(--bone)}
+.chip[aria-current=page]{background:var(--verm);border-color:var(--verm);color:#fff}
+.btn:active,.chip:active{transform:scale(.97)}
+.arrow{transition:transform var(--fast) var(--ease)}
+a:hover .arrow{transform:translateX(3px)}
+
+/* Reveal: staged, one element at a time */
+[data-reveal]{opacity:1}
+.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity var(--med) var(--ease),transform var(--med) var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* Section rhythm */
+.band{padding-block:clamp(56px,8vw,112px)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:clamp(28px,4vw,48px);flex-wrap:wrap}
+.section-head h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05}
+
+/* Footer */
+.foot{border-top:2px solid var(--ink);padding-block:clamp(40px,6vw,72px) 32px}
+.foot .big{font-family:var(--serif);font-size:clamp(30px,5vw,56px);line-height:1.05;text-decoration:none;overflow-wrap:anywhere}
+.foot .big:hover{color:var(--verm-ink)}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.foot .links a{display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.foot .fine{margin-top:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:560px){.nav .name{font-size:20px;white-space:nowrap}.nav ul{flex-wrap:nowrap;gap:0}.nav ul a{padding:0 8px;font-size:14.5px}.foot .big{font-size:clamp(22px,7vw,56px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}

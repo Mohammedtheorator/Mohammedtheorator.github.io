@@ -1,0 +1,88 @@
+---
+import "@fontsource/geist/400.css";
+import "@fontsource/geist/500.css";
+import "@fontsource/geist/600.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "../styles/global.css";
+interface Props { title: string; description: string; track?: string; page?: string }
+const { title, description, track = "", page = "" } = Astro.props;
+const site = "https://mohammedtheorator.github.io";
+const canonical = new URL(Astro.url.pathname, site).href;
+const PH_KEY = "phc_odJs4K4hoQm7HUNKLFtPKKjjFcTAGCFqpe8M95WgeJwb";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta name="theme-color" content="#F7F4EE" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>document.documentElement.classList.add("js")</script>
+  <script is:inline define:vars={{ PH_KEY, track, page }}>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init(PH_KEY,{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",capture_pageview:true,capture_pageleave:true});
+    // Which role-track version a visitor came through. Stored for the session so case study pages carry it.
+    var t = track;
+    try { if (t) sessionStorage.setItem("track", t); else t = sessionStorage.getItem("track") || ""; } catch (e) {}
+    posthog.register_for_session({ track: t || "general", page_type: page || "other" });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="name" href="/" data-attr="nav-home">Mohammed Raheem</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#work" data-attr="nav-work">Work</a></li>
+          <li><a href="/#about" data-attr="nav-about">About</a></li>
+          <li><a href="#contact" data-attr="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="label">Get in touch</p>
+      <a class="big" href="mailto:Mohammed.Raheem.F@gmail.com" data-attr="contact-email">Mohammed.Raheem.F<wbr />@gmail.com</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/mohammed-f-raheem/" data-attr="contact-linkedin">LinkedIn</a>
+        <a href="https://github.com/Mohammedtheorator" data-attr="contact-github">GitHub</a>
+        <a href="https://bookdt.app" data-attr="contact-bookdt">bookdt.app</a>
+      </div>
+      <div class="fine label"><span>Milton, Massachusetts</span><span>© 2026 Mohammed Raheem</span></div>
+    </div>
+  </footer>
+  <script is:inline>
+    {
+      // Staged reveal: elements fade up one at a time as they enter the screen.
+      const els = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -8% 0px" });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add("in"));
+      // Track outbound clicks (email, LinkedIn, live apps) as one clear event.
+      document.addEventListener("click", (ev) => {
+        const a = ev.target.closest && ev.target.closest("a[href]");
+        if (!a || !window.posthog) return;
+        const href = a.getAttribute("href") || "";
+        if (/^(https?:|mailto:)/.test(href) && !href.includes(location.host)) {
+          posthog.capture("outbound_click", { href, label: a.dataset.attr || a.textContent.trim().slice(0, 60) });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
