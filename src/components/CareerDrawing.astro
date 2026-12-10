@@ -1,12 +1,12 @@
 ---
 // The career as a dimensioned drawing. Segment widths follow the years: 4 / 6 / 4.
 const segs = [
-  { label: "Mechanical engineering", sub: "B.S. degree", w: 4 },
-  { label: "Product management", sub: "6 years, investment strategy and risk", w: 6 },
-  { label: "Enterprise sales", sub: "4 years, SDR to AE", w: 4 },
+  { label: "Mechanical engineering", sub: "B.S., Union College", w: 4 },
+  { label: "Investment strategy and risk", sub: "6 years, product owner on a 0-to-1 risk platform", w: 6 },
+  { label: "Enterprise sales", sub: "3 years, SDR to AE", w: 3 },
 ];
 ---
-<figure class="career" data-reveal aria-label="Career: mechanical engineering, then six years in product management, then four years in enterprise sales">
+<figure class="career" data-reveal aria-label="Career: mechanical engineering, then six years in investment strategy and risk, then three years in enterprise sales">
   <div class="row">
     {segs.map((s, i) => (
       <div class="seg" style={`--w:${s.w};--i:${i}`}>

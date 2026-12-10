@@ -1,19 +1,33 @@
 <section class="band about" id="about" aria-labelledby="about-h">
-  <div class="wrap grid">
+  <div class="wrap">
     <div class="section-head"><h2 id="about-h">About</h2></div>
+    <div class="cols">
+    <figure class="photo" data-reveal>
+      <picture>
+        <source type="image/webp" srcset="/mohammed-raheem-480.webp 480w, /mohammed-raheem-960.webp 960w" sizes="(max-width: 760px) 90vw, 360px" />
+        <img src="/mohammed-raheem-480.jpg" srcset="/mohammed-raheem-480.jpg 480w, /mohammed-raheem-960.jpg 960w" sizes="(max-width: 760px) 90vw, 360px" width="480" height="600" alt="Mohammed Raheem, smiling, arms crossed, in a black blazer and a rose shirt" loading="lazy" decoding="async" />
+      </picture>
+      <figcaption class="label">Mohammed Raheem · Milton, MA</figcaption>
+    </figure>
     <div class="body">
-      <p class="lede" data-reveal>I started in mechanical engineering, learning to think in systems, tolerances, and tradeoffs. I spent six years in investment strategy and risk, building platforms and leading engineers who turned portfolio data into action. Then four years in enterprise sales taught me what customers actually need versus what they say they need, and how that gap shapes every product decision.</p>
+      <p class="lede" data-reveal>I started in mechanical engineering, learning to think in systems, tolerances, and tradeoffs. I spent six years in investment strategy and risk, building platforms and leading engineers who turned portfolio data into action. Then three years in enterprise sales taught me what customers actually need versus what they say they need, and how that gap shapes every product decision.</p>
       <p data-reveal style="--i:1">Now I build products, and the systems behind them, where customer pain is found before it becomes expensive to fix. I use AI tools as infrastructure: written rules first, then automation that runs inside them.</p>
       <dl data-reveal style="--i:2">
         <div><dt class="label">Based in</dt><dd>Milton, Massachusetts</dd></div>
         <div><dt class="label">Open to</dt><dd>Product, sales, customer success, and operations roles</dd></div>
       </dl>
     </div>
+    </div>
   </div>
 </section>
 <style>
   .lede{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.35;max-width:34ch;max-width:none}
-  .body{max-width:860px}
+  .cols{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+  .photo{margin:0}
+  .photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--ink);background:#8d8a96}
+  .photo figcaption{margin-top:10px}
+  .body{max-width:760px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}.photo{max-width:340px}}
   dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
   dt{margin-bottom:4px}dd{margin:0}
   @media (max-width:560px){dl{grid-template-columns:1fr}}

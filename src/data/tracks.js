@@ -6,7 +6,7 @@ export const tracks = [
     short: "Product",
     headline: "I find the customer's pain early, then ship the fix.",
     intro:
-      "Six years as a product manager in investment strategy and risk, four years in enterprise sales, and a mechanical engineering degree. I bring what I learned on sales calls into the roadmap.",
+      "Six years as product owner of a 0-to-1 risk platform at a $354B asset manager, three years in enterprise sales, and a mechanical engineering degree. I bring what I learned on sales calls into the roadmap.",
     proof: [
       ["75%", "faster risk mitigation across ten subsidiary firms", "portfolio-risk-platform"],
       ["2", "0-to-1 AI and ML products shipped, generating trading signals", "portfolio-risk-platform"],
@@ -20,11 +20,11 @@ export const tracks = [
     short: "Sales",
     headline: "An enterprise seller who has built the software from the other side.",
     intro:
-      "Four years in enterprise sales, SDR to AE, after six years as a product manager. I run discovery like a PM: find the pain, size it with data, and build the case a buyer can take upstairs.",
+      "Three years in enterprise sales, SDR to AE, after six years building software with engineers at a $354B asset manager. I run discovery like a product owner: find the pain, size it with data, and build the case a buyer can take upstairs.",
     proof: [
       ["Shipped", "a customer need from discovery calls, backed by a spend-data business case", "events-workflow-discovery"],
       ["10", "subsidiary firms brought onto one platform, with executive buy-in", "portfolio-risk-platform"],
-      ["6 yrs", "as a product manager before sales, so I speak both the buyer's and the builder's language", "portfolio-risk-platform"],
+      ["6 yrs", "building software with engineers before sales, so I speak both the buyer's and the builder's language", "portfolio-risk-platform"],
     ],
     order: ["events-workflow-discovery", "portfolio-risk-platform", "bookdt", "automated-investing-research", "safarsalah"],
   },

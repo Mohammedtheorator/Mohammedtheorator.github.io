@@ -41,9 +41,9 @@ export const projects = [
       "A proprietary risk analysis platform that cut risk mitigation latency by 75% across ten subsidiary firms at a global asset management company.",
     liveUrl: null,
     facts: [
-      ["Role", "Product manager"],
+      ["Role", "Product owner (Investment Strategy and Risk Management Associate Analyst)"],
       ["Team", "Three engineers"],
-      ["Where", "Global asset management firm"],
+      ["Where", "$354B asset manager"],
       ["Status", "Shipped, adopted by ten subsidiary firms"],
     ],
     sections: {
