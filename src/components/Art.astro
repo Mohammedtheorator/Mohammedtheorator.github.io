@@ -121,4 +121,71 @@ const heroes = [
       <polygon fill={V} points="730,177 740.78,210.16 775.65,210.17 747.44,230.67 758.21,263.83 730,243.34 701.79,263.83 712.56,230.67 684.35,210.17 719.22,210.16" />
     </g>
   )}
+  {slug === "liquidity-monitor" && (
+    <g>
+      <line x1="120" y1="500" x2="1080" y2="500" stroke={I} stroke-opacity="0.35" stroke-width="1.5" />
+      <rect x="150" y="318" width="900" height="44" fill={V} opacity="0.12" />
+      <line x1="150" y1="318" x2="1050" y2="318" stroke={V} stroke-width="2" stroke-dasharray="10 8" />
+      <line x1="150" y1="362" x2="1050" y2="362" stroke={V} stroke-width="2" stroke-dasharray="10 8" />
+      {[230, 410, 590, 770, 950].map((x, k) => {
+        const lvl = [332, 346, 326, 340, 336][k];
+        return (
+          <g>
+            <rect x={x - 60} y={lvl} width="120" height={500 - lvl} fill={I} opacity="0.85" />
+            <path d={`M ${x - 60} 500 L ${x - 60} 196 Q ${x - 60} 180 ${x - 44} 180 L ${x + 44} 180 Q ${x + 60} 180 ${x + 60} 196 L ${x + 60} 500`} fill="none" stroke={I} stroke-width="3" />
+            {range(6).map((t) => <line x1={x - 60} y1={220 + t * 50} x2={x - 46} y2={220 + t * 50} stroke={I} stroke-width="2" />)}
+          </g>
+        );
+      })}
+    </g>
+  )}
+  {slug === "onboarding-retention" && (
+    <g>
+      <path d="M 0,600 L 0,330 L 300,330 L 330,360 L 360,600 Z" fill={I} />
+      <path d="M 1200,600 L 1200,330 L 900,330 L 870,360 L 840,600 Z" fill={I} />
+      <g stroke={I} stroke-width="4" fill="none">
+        <line x1="300" y1="330" x2="900" y2="330" />
+        <line x1="300" y1="250" x2="900" y2="250" />
+        {range(7).map((k) => <line x1={300 + k * 100} y1="250" x2={300 + k * 100} y2="330" />)}
+        {range(6).map((k) => <line x1={300 + k * 100} y1={k % 2 ? 250 : 330} x2={400 + k * 100} y2={k % 2 ? 330 : 250} />)}
+      </g>
+      <rect x="300" y="330" width="600" height="10" fill={I} />
+      <line x1="1020" y1="330" x2="1020" y2="230" stroke={I} stroke-width="3" />
+      <polygon points="1020,230 1074,246 1020,262" fill={V} />
+      <circle cx="600" cy="200" r="14" fill={V} />
+      <path d="M 380 200 Q 600 120 820 200" fill="none" stroke={V} stroke-opacity="0.5" stroke-width="2" stroke-dasharray="8 8" />
+    </g>
+  )}
+  {slug === "salesnavai" && (
+    <g>
+      {[[110, 10], [190, 18], [270, 26]].map(([r, n], ri) => (
+        <g>
+          <circle cx="600" cy="300" r={r} fill="none" stroke={I} stroke-opacity="0.12" />
+          {range(n).map((k) => {
+            const a = (k / n) * Math.PI * 2 + ri * 0.3;
+            const x = 600 + Math.cos(a) * r, y = 300 + Math.sin(a) * r * 0.92;
+            return (<g><line x1="600" y1="300" x2={x} y2={y} stroke={I} stroke-opacity="0.08" /><circle cx={x} cy={y} r={ri === 2 ? 7 : 8} fill={I} /></g>);
+          })}
+        </g>
+      ))}
+      <circle cx="600" cy="300" r="34" fill={V} />
+      <circle cx="600" cy="300" r="14" fill={B} />
+    </g>
+  )}
+  {slug === "intern-automations" && (
+    <g>
+      <line x1="80" y1="440" x2="1120" y2="440" stroke={I} stroke-width="3" />
+      {range(14).map((k) => <circle cx={110 + k * 76} cy="456" r="12" fill="none" stroke={I} stroke-width="2.5" />)}
+      {[260, 480, 700, 920].map((x, k) => (
+        <g>
+          <line x1={x} y1="300" x2={x} y2="440" stroke={I} stroke-opacity="0.25" stroke-width="2" />
+          <g transform={`translate(${x} 300)`}>
+            {range(10).map((t) => <rect x="-11" y="-92" width="22" height="26" fill={k === 1 ? V : I} transform={`rotate(${t * 36})`} />)}
+            <circle r="72" fill={k === 1 ? V : I} />
+            <circle r="26" fill={B} />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
 </svg>

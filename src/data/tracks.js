@@ -9,10 +9,10 @@ export const tracks = [
       "Six years as product owner of a 0-to-1 risk platform at a $354B asset manager, three years in enterprise sales, and a mechanical engineering degree. I bring what I learned on sales calls into the roadmap.",
     proof: [
       ["75%", "faster risk mitigation across ten subsidiary firms", "portfolio-risk-platform"],
-      ["2", "0-to-1 AI and ML products shipped, generating trading signals", "portfolio-risk-platform"],
+      ["$250M", "potential liquidity event averted with role-based risk views", "portfolio-risk-platform"],
       ["v1 to v2", "solo founder of bookdt, from web app to native iPhone app", "bookdt"],
     ],
-    order: ["bookdt", "portfolio-risk-platform", "events-workflow-discovery", "automated-investing-research", "safarsalah"],
+    order: ["liquidity-monitor", "portfolio-risk-platform", "bookdt", "events-workflow-discovery", "salesnavai", "automated-investing-research", "intern-automations", "onboarding-retention", "safarsalah"],
   },
   {
     slug: "sales",
@@ -26,7 +26,7 @@ export const tracks = [
       ["10", "subsidiary firms brought onto one platform, with executive buy-in", "portfolio-risk-platform"],
       ["6 yrs", "building software with engineers before sales, so I speak both the buyer's and the builder's language", "portfolio-risk-platform"],
     ],
-    order: ["events-workflow-discovery", "portfolio-risk-platform", "bookdt", "automated-investing-research", "safarsalah"],
+    order: ["events-workflow-discovery", "onboarding-retention", "salesnavai", "portfolio-risk-platform", "liquidity-monitor", "bookdt", "automated-investing-research", "intern-automations", "safarsalah"],
   },
   {
     slug: "customer-success",
@@ -34,13 +34,13 @@ export const tracks = [
     short: "Customer success",
     headline: "I keep customers by solving the problem behind the request.",
     intro:
-      "Discovery calls every day, adoption across ten firms, and a habit of turning repeated customer pain into fixes the product team will actually build.",
+      "I set up, integrated, and trained every account I sold, and none of those customers churned. I also rolled a risk platform out to ten firms, and I turn repeated customer pain into fixes the product team will build.",
     proof: [
-      ["10", "subsidiary firms adopted the risk platform", "portfolio-risk-platform"],
-      ["Shipped", "a recurring customer need, turned into a new Events UI", "events-workflow-discovery"],
-      ["Beta", "runs bookdt's tester program and turns feedback into releases", "bookdt"],
+      ["0", "churned customers among the companies I sold to", "onboarding-retention"],
+      ["~20", "accounts grown toward $150K+ in annual spend before handoff", "onboarding-retention"],
+      ["10", "affiliate firms onboarded onto a risk platform I owned", "portfolio-risk-platform"],
     ],
-    order: ["events-workflow-discovery", "portfolio-risk-platform", "bookdt", "safarsalah", "automated-investing-research"],
+    order: ["onboarding-retention", "events-workflow-discovery", "portfolio-risk-platform", "liquidity-monitor", "bookdt", "salesnavai", "safarsalah", "intern-automations", "automated-investing-research"],
   },
   {
     slug: "operations",
@@ -48,12 +48,12 @@ export const tracks = [
     short: "Operations",
     headline: "I turn repeated, manual work into systems that run on their own.",
     intro:
-      "Engineer by training. I write the rules down first, then automate inside them: research pipelines, release checks, and access controls.",
+      "Engineer by training. I find the manual work people accept as part of the job, write the rules down, then automate inside them: reporting, prospecting, research pipelines, and release checks.",
     proof: [
-      ["4", "scheduled research tasks run weekly inside a written framework", "automated-investing-research"],
+      ["253", "sellers adopted prospecting workflows I designed, 67% more efficient", "salesnavai"],
+      ["5 min", "for a quarterly report that took a full day, after my first automation", "intern-automations"],
       ["117", "automated database security tests run on every bookdt change", "bookdt"],
-      ["75%", "less time from risk flagged to risk handled", "portfolio-risk-platform"],
     ],
-    order: ["automated-investing-research", "bookdt", "portfolio-risk-platform", "events-workflow-discovery", "safarsalah"],
+    order: ["intern-automations", "salesnavai", "automated-investing-research", "bookdt", "portfolio-risk-platform", "liquidity-monitor", "onboarding-retention", "events-workflow-discovery", "safarsalah"],
   },
 ];

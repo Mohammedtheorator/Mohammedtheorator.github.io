@@ -1,3 +1,17 @@
+---
+const badges = [
+  ["Deploying Claude Enterprise with confidence", "Dec 2026"],
+  ["Teaching AI Fluency", "Oct 2026"],
+  ["Claude Code in action", "Oct 2026"],
+  ["Introduction to Claude Cowork", "Sep 2026"],
+  ["AI Fluency: Framework and foundations", "Sep 2026"],
+  ["AI capabilities and limitations", "Aug 2026"],
+  ["AI Fluency for small businesses", "Aug 2026"],
+  ["AI Fluency for builders", "Jul 2026"],
+  ["Claude Code 101", "Jul 2026"],
+  ["Claude 101", "Jul 2026"],
+];
+---
 <section class="band about" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <div class="section-head"><h2 id="about-h">About</h2></div>
@@ -11,11 +25,16 @@
     </figure>
     <div class="body">
       <p class="lede" data-reveal>I started in mechanical engineering, learning to think in systems, tolerances, and tradeoffs. I spent six years in investment strategy and risk, building platforms and leading engineers who turned portfolio data into action. Then three years in enterprise sales taught me what customers actually need versus what they say they need, and how that gap shapes every product decision.</p>
-      <p data-reveal style="--i:1">Now I build products, and the systems behind them, where customer pain is found before it becomes expensive to fix. I use AI tools as infrastructure: written rules first, then automation that runs inside them.</p>
-      <dl data-reveal style="--i:2">
+      <p data-reveal style="--i:1">Now I build products, and the systems behind them, where customer pain is found before it becomes expensive to fix. I use AI tools as infrastructure: written rules first, then automation that runs inside them. I'm a regular at MIT Sundai Hackathons, where I've built more than six one-day AI prototypes.</p>
+      <p data-reveal style="--i:2">A few other things that shaped me: I moved to the US as a child and had to unlearn British spelling at nine, and during COVID I started a soccer coaching business.</p>
+      <dl data-reveal style="--i:3">
         <div><dt class="label">Based in</dt><dd>Milton, Massachusetts</dd></div>
         <div><dt class="label">Open to</dt><dd>Product, sales, customer success, and operations roles</dd></div>
       </dl>
+      <div class="badges" data-reveal style="--i:4">
+        <p class="label">Anthropic course badges · {badges.length} earned in 2026</p>
+        <ul>{badges.map(([t, d]) => <li><span>{t}</span><span class="label">{d}</span></li>)}</ul>
+      </div>
     </div>
     </div>
   </div>
@@ -30,5 +49,9 @@
   @media (max-width:760px){.cols{grid-template-columns:1fr}.photo{max-width:340px}}
   dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
   dt{margin-bottom:4px}dd{margin:0}
-  @media (max-width:560px){dl{grid-template-columns:1fr}}
+  .badges{margin-top:28px;padding-top:18px;border-top:1px solid var(--rule)}
+  .badges ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .badges li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}
+  .badges li .label{white-space:nowrap}
+  @media (max-width:560px){dl{grid-template-columns:1fr}.badges ul{grid-template-columns:1fr}}
 </style>

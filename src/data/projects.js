@@ -44,7 +44,7 @@ export const projects = [
       ["Role", "Product owner (Investment Strategy and Risk Management Associate Analyst)"],
       ["Team", "Three engineers"],
       ["Where", "$354B asset manager"],
-      ["Status", "Shipped, adopted by ten subsidiary firms"],
+      ["Status", "Shipped; rolled out to ten affiliate firms"],
     ],
     sections: {
       context:
@@ -53,12 +53,42 @@ export const projects = [
       built:
         "Led a three-engineer team to build and launch a proprietary portfolio risk analysis platform. Owned the roadmap, sprint capacity, and executive stakeholder communication, and prototyped features in Python before handing them to engineering. Also shipped two 0-to-1 AI and ML products that used NLP and sentiment analysis to generate recurring trading signals.",
       decisions: [
-        "Risk teams wanted full transparency into performance and portfolio managers did not. Instead of picking a side, shipped role-based views that gave each group what it needed.",
+        "Risk teams wanted full transparency into performance and portfolio managers did not. Instead of picking a side, shipped role-based views that gave each group the visibility it needed.",
         "Prototyped in Python first. It slowed the start and saved rework later.",
       ],
       outcome:
-        "75% reduction in risk mitigation latency, adoption across ten subsidiary firms, and a major liquidity risk exposure averted.",
+        "75% reduction in risk mitigation latency. The role-based views helped avert a potential $250M liquidity event, which earned the mandate to roll the platform out to ten affiliate firms.",
       next: "Shipped and scaled.",
+    },
+  },
+  {
+    slug: "liquidity-monitor",
+    title: "Liquidity Monitor",
+    tag: "Fintech, a launch that failed first",
+    summary:
+      "A liquidity monitor that nobody used after launch. Resetting the goal, and getting leadership to mandate a threshold band, turned it into the tool that got the credit when a liquidity event was avoided.",
+    liveUrl: null,
+    facts: [
+      ["Role", "Product owner"],
+      ["Where", "$354B asset manager"],
+      ["Users", "Risk team, then portfolio teams"],
+      ["Status", "Adopted across the parent firm's network"],
+    ],
+    sections: {
+      context:
+        "Portfolio teams need enough cash on hand to cover error trades and other shocks without using firm funds. I built a liquidity monitor to help them hold it.",
+      problem:
+        "I designed the first version around the risk team's metrics, launched it to them, then opened it to portfolio teams with one goal: higher cash reserves per team. After launch, reserves did not move, and usage never grew past my own team.",
+      built:
+        "I went back to the portfolio teams to learn which metrics mattered to them. There were too many to serve one by one, so I reset the goal and worked backward. I asked each team for its liquidity threshold. Most had none, and several believed a threshold would hurt performance. I showed them how much of their emergency funds had gone to error trades the firm had to cover, then took the findings to the Chief Risk Officer and the CIOs, who mandated a threshold band. I rebuilt the monitor around it.",
+      decisions: [
+        "Stopped serving each team's metrics one by one and reset the goal to a single outcome every team could share.",
+        "Used each team's own data on error trades to make the case, instead of arguing from the risk team's view.",
+        "Took the decision to leadership, so the threshold became a firm-wide rule and not a suggestion.",
+      ],
+      outcome:
+        "Later, a liquidity event that hit other firms in the parent network was avoided here. The monitor got the credit and was adopted across the network.",
+      next: "The lesson I carry: measure the outcome (each team can cover its own errors), not the activity (error trades fell only slightly).",
     },
   },
   {
@@ -84,6 +114,82 @@ export const projects = [
       ],
       outcome: "A new Events UI shipped, and it is now roadmapped as a standalone product.",
       next: "This is the loop I want to run in every role: discovery signal, then data, then business case, then a shipped feature.",
+    },
+  },
+  {
+    slug: "onboarding-retention",
+    title: "Onboarding to Expansion",
+    tag: "Customer success",
+    summary:
+      "Owning the full cycle after the close: setup, integrations, and training for every account, with a handoff method that kept customers. None of the companies I sold to churned.",
+    liveUrl: null,
+    facts: [
+      ["Role", "Full-cycle seller, through onboarding"],
+      ["Where", "Business travel and expense software company"],
+      ["Accounts", "About 20 grown toward $150K+ in annual spend"],
+      ["Churn", "None among the companies I sold to"],
+    ],
+    sections: {
+      context:
+        "I sold travel and expense software to companies with up to 1,000 employees and ran the full cycle myself, including the work after the contract was signed.",
+      built:
+        "I provisioned customer accounts and built their workflows, integrations (SSO, HRIS, expense platforms, reward programs), and permissions. I onboarded and trained users and admins, from CFOs and heads of HR to logistics and travel managers, and solved their problems before handing accounts to account management. After the close, I sold expansion products.",
+      decisions: [
+        "Tie every deal to a real problem that the key stakeholders agree on. Let them air their grievances first, then position the product as both the solution and the prevention.",
+        "Document the full cycle for the handoff, including stakeholder personalities, icebreakers, and preferred contact methods.",
+        "Introduce the account manager in person, and stay available when problems come up.",
+      ],
+      outcome:
+        "About 20 customers grown toward $150K+ in annual spend before handoff, and no churn among the companies I sold to.",
+    },
+  },
+  {
+    slug: "salesnavai",
+    title: "SalesNavAI",
+    tag: "Operations, sales enablement",
+    summary:
+      "Prospecting workflows that 253 sellers around the world adopted, for a 67% increase in prospecting efficiency.",
+    liveUrl: null,
+    facts: [
+      ["Role", "Designer of the workflows"],
+      ["Where", "Business travel and expense software company"],
+      ["Adopted by", "253 sellers worldwide"],
+      ["Result", "67% increase in prospecting efficiency"],
+    ],
+    sections: {
+      built: "I designed SalesNavAI, a set of prospecting workflows for the sales team, and drove adoption across the company's sellers around the world.",
+      outcome: "253 sellers adopted the workflows, for a 67% increase in prospecting efficiency.",
+    },
+  },
+  {
+    slug: "intern-automations",
+    title: "Four Department Automations",
+    tag: "Operations, automation",
+    summary:
+      "As an intern, I cut a full day of quarterly reporting to five minutes, then pitched HR on a year-long rotation and automated a manual process in four departments.",
+    liveUrl: null,
+    facts: [
+      ["Role", "Quant intern, then year-long rotation"],
+      ["Where", "$354B asset manager"],
+      ["Built with", "Excel VBA"],
+      ["Result", "1 day to 5 minutes; a summer of work to 2 hours"],
+    ],
+    sections: {
+      context:
+        "In 2015 I was a quant intern. My first build was an Excel VBA process that cut quarterly reporting from one day to five minutes.",
+      problem:
+        "On breaks I asked department heads how their teams worked. Each department had manual work that people saw as part of the job.",
+      built: [
+        "Risk: weekly portfolio reports and drift analysis.",
+        "Accounting: inventory tracking, which cut a summer of manual work to two hours.",
+        "Communications: bio management.",
+        "Quant Research: a tool for the research team.",
+      ],
+      decisions: [
+        "Pitched HR to turn the internship into a year-long rotation, with each department's problem as my scope. HR said yes.",
+        "Won over the people who resisted. The head of finance pushed back most, and came around after the finance manager explained that interns learned little from manual inventory tracking.",
+      ],
+      outcome: "Four automations live across Risk, Accounting, Communications, and Quant Research, and an internship turned into a role.",
     },
   },
   {
