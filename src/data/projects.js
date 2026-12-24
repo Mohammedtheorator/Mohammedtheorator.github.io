@@ -13,7 +13,7 @@ export const projects = [
       ["Role", "Solo founder: product, design, engineering"],
       ["Platforms", "Web app (v1), native iPhone app (v2)"],
       ["Stack", "React and Deno on Base44 (v1); Expo and Supabase (v2)"],
-      ["Status", "iPhone beta on TestFlight"],
+      ["Status", "Live on the App Store (iPhone)"],
     ],
     sections: {
       context:
@@ -29,8 +29,8 @@ export const projects = [
         "Rebuilt as a native app instead of stretching the web app, because plans happen on phones.",
       ],
       outcome:
-        "Google OAuth verification approved. Organic signups came from TikTok content. The v2 iPhone app is in TestFlight beta with real bookings tested end to end.",
-      next: "Open the public beta from bookdt.app, then launch on the App Store with a localized listing for each market.",
+        "Google OAuth verification approved. Organic signups came from TikTok content. The v2 iPhone app launched on the App Store in December 2026.",
+      next: "Bring bookdt to Android, and add a localized App Store listing for each market.",
     },
   },
   {
